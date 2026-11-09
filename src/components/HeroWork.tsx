@@ -3,19 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import { ConceptPreview } from "@/components/ConceptPreview";
 
-// Hero: os trabalhos reais da LOBAE passando em sequência, empilhados.
-// Troca a cada 4,5s, pausa com o mouse em cima, fora da tela ou com a aba escondida.
+// Hero: os trabalhos da LOBAE passando em sequência, empilhados.
+// Troca a cada 5s, pausa com o mouse em cima, fora da tela ou com a aba escondida.
 // Com "reduzir movimento", fica parado no primeiro trabalho.
-const WORKS = [
-  { id: "volta", nome: "Volta", tipo: "Site no ar" },
-  { id: "traco", nome: "Traço Arquitetura", tipo: "Projeto-conceito" },
+type Work = { id: string; nome: string; tipo: string; video?: string; poster?: string };
+const WORKS: Work[] = [
+  { id: "cota", nome: "COTA Arquitetura", tipo: "Projeto-conceito", video: "/cases/cota", poster: "/cases/cota-poster.jpg" },
+  { id: "volta", nome: "Volta", tipo: "Site no ar", video: "/cases/volta", poster: "/cases/volta-poster.jpg" },
   { id: "ambar", nome: "Clínica Âmbar", tipo: "Projeto-conceito" },
-] as const;
+];
 
 export function HeroWork() {
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const paused = useRef(false);
 
   useEffect(() => {
@@ -29,20 +30,21 @@ export function HeroWork() {
     const id = window.setInterval(() => {
       if (!visible || paused.current || document.hidden) return;
       setActive((a) => (a + 1) % WORKS.length);
-    }, 4500);
+    }, 5000);
     return () => {
       io.disconnect();
       window.clearInterval(id);
     };
   }, []);
 
-  // O vídeo do Volta só toca quando é o card da frente
+  // Só o vídeo do card da frente toca; os de trás ficam parados no quadro atual
   useEffect(() => {
-    const v = video.current;
-    if (!v) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (active === 0 && !reduce) v.play().catch(() => {});
-    else v.pause();
+    videos.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === active && !reduce) v.play().catch(() => {});
+      else v.pause();
+    });
   }, [active]);
 
   return (
@@ -57,13 +59,22 @@ export function HeroWork() {
           const pos = (i - active + WORKS.length) % WORKS.length;
           return (
             <div key={w.id} className="hw-card" data-pos={pos}>
-              {w.id === "volta" ? (
-                <video ref={video} muted loop playsInline preload="metadata" poster="/cases/volta-poster.jpg">
-                  <source src="/cases/volta.webm" type="video/webm" />
-                  <source src="/cases/volta.mp4" type="video/mp4" />
+              {w.video ? (
+                <video
+                  ref={(el) => {
+                    videos.current[i] = el;
+                  }}
+                  muted
+                  loop
+                  playsInline
+                  preload={i === 0 ? "auto" : "metadata"}
+                  poster={w.poster}
+                >
+                  <source src={`${w.video}.webm`} type="video/webm" />
+                  <source src={`${w.video}.mp4`} type="video/mp4" />
                 </video>
               ) : (
-                <ConceptPreview variant={w.id} />
+                <ConceptPreview />
               )}
             </div>
           );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "@phosphor-icons/react";
 
 // Vídeo do case: só toca quando está na tela (economiza bateria e dados).
 // Com "reduzir movimento", fica parado no primeiro quadro (poster).
@@ -50,8 +51,8 @@ export function CaseVideo({ src, poster, label }: { src: string; poster: string;
         <source src={`${src}.webm`} type="video/webm" />
         <source src={`${src}.mp4`} type="video/mp4" />
       </video>
-      <button type="button" className="video-toggle pixel" onClick={toggle} aria-label={playing ? "Pausar vídeo" : "Tocar vídeo"}>
-        <span aria-hidden="true">{playing ? "❚❚" : "▶︎"}</span>
+      <button type="button" className="video-toggle" onClick={toggle} aria-label={playing ? "Pausar vídeo" : "Tocar vídeo"}>
+        {playing ? <Pause size={16} weight="fill" aria-hidden="true" /> : <Play size={16} weight="fill" aria-hidden="true" />}
       </button>
     </>
   );

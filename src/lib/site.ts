@@ -12,11 +12,7 @@ export const SITE_URL = "https://lobae.com.br";
 export const SITE_NAME = "LOBAE°";
 export const SITE_TITLE = "Criação de sites e landing pages para pequenos negócios | LOBAE°";
 export const SITE_DESCRIPTION =
-  "Sites e landing pages sob medida para pequenos negócios: com a cara da sua marca, feitos em código e no ar em 7 dias. Landing page a partir de R$ 390. Atendimento direto pelo WhatsApp.";
-
-// Vagas de lançamento: atualize a cada cliente fechado.
-export const VAGAS_TOTAL = 3;
-export const VAGAS_RESTANTES = 3;
+  "Sites e landing pages sob medida para pequenos negócios: com a cara da sua marca, feitos em código e no ar em 7 dias. Landing page a partir de R$ 539,90. Atendimento direto pelo WhatsApp.";
 
 export function whatsappLink(mensagem: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;

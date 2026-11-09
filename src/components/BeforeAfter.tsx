@@ -1,25 +1,17 @@
-"use client";
+// Antes e depois, lado a lado com divisor fixo.
+// Antes: a página de links do Instagram. Depois: o site da COTA Arquitetura (print real).
+const LINKS = ["Portfólio (PDF)", "WhatsApp", "Endereço do escritório", "Instagram"];
 
-import { useEffect, useState } from "react";
-
-// Slider antes/depois: arraste (ou use as setas do teclado) para comparar.
 export function BeforeAfter() {
-  const [pos, setPos] = useState(50);
-
-  // No celular o lado "Depois" começa maior, para o site caber sem espremer o texto
-  useEffect(() => {
-    if (window.matchMedia("(max-width: 899px)").matches) setPos(32);
-  }, []);
-
   return (
-    <div className="ba" style={{ ["--pos" as string]: `${pos}%` }}>
-      <div className="ba-before" aria-hidden="true">
+    <figure className="ba">
+      <div className="ba-before">
         <span className="tag tag--cobalto ba-tag-left">Antes</span>
-        <div className="linkpage">
-          <div className="linkpage-avatar" />
-          <strong>@clinicaambar</strong>
-          <span className="linkpage-bio">odontologia estética · agende pelo direct</span>
-          {["Tratamentos (PDF)", "WhatsApp", "Localização", "Instagram"].map((l) => (
+        <div className="linkpage" aria-hidden="true">
+          <div className="linkpage-avatar">C</div>
+          <strong>@cota.arquitetura</strong>
+          <span className="linkpage-bio">arquitetura e interiores · orçamento pelo direct</span>
+          {LINKS.map((l) => (
             <span key={l} className="linkpage-link">
               {l}
             </span>
@@ -27,39 +19,21 @@ export function BeforeAfter() {
         </div>
       </div>
 
-      <div className="ba-after" aria-hidden="true">
+      <div className="ba-after">
         <span className="tag ba-tag-right">Depois</span>
-        <div className="ambarsite">
-          <div className="ambarsite-nav">
-            <span className="ambarsite-brand">
-              <i />
-              âmbar
-            </span>
-            <span className="ambarsite-links">Tratamentos · Resultados · Dúvidas</span>
-          </div>
-          <span className="ambarsite-kicker">Odontologia estética</span>
-          <p className="ambarsite-title">
-            Onde <span>o seu sorriso</span> ganha cuidado e confiança
-          </p>
-          <p className="ambarsite-text">Avaliação completa na primeira consulta, sem pressa. Agende em 2 cliques.</p>
-          <span className="ambarsite-btn">Agendar avaliação</span>
-        </div>
+        <picture className="ba-shot">
+          <source media="(max-width: 899px)" srcSet="/cases/cota-depois-mob.webp" type="image/webp" />
+          <source media="(max-width: 899px)" srcSet="/cases/cota-depois-mob.jpg" />
+          <source srcSet="/cases/cota-depois.webp" type="image/webp" />
+          <img src="/cases/cota-depois.jpg" alt="Início do site da COTA Arquitetura" width={1600} height={900} loading="lazy" decoding="async" />
+        </picture>
       </div>
 
-      <div className="ba-line" aria-hidden="true">
-        <span className="ba-handle">‹ ›</span>
-      </div>
-
-      <input
-        className="ba-range"
-        type="range"
-        min={0}
-        max={100}
-        value={pos}
-        onChange={(e) => setPos(Number(e.target.value))}
-        aria-label="Arraste para comparar a página de links com o site"
-        aria-valuetext={`${pos}% página de links, ${100 - pos}% site`}
-      />
-    </div>
+      <div className="ba-line" aria-hidden="true" />
+      <figcaption className="sr-only">
+        Antes: página de links do Instagram da COTA Arquitetura, com uma lista de botões. Depois: o site da COTA, com foto,
+        título e botão para agendar conversa.
+      </figcaption>
+    </figure>
   );
 }

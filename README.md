@@ -27,7 +27,6 @@ Cada push na branch `main` publica o site automaticamente.
 Tudo fica em `src/lib/site.ts`:
 
 - `WHATSAPP_NUMBER` — número do WhatsApp (só dígitos, com 55 e DDD)
-- `VAGAS_RESTANTES` — contador "Restam X de 3 vagas"
 - `MSG` — mensagens prontas de cada botão
 
 ## SEO e robôs

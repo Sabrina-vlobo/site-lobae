@@ -7,6 +7,8 @@ import { CaseVideo } from "@/components/CaseVideo";
 import { ConceptPreview } from "@/components/ConceptPreview";
 import { HeroWork } from "@/components/HeroWork";
 import {
+  ArrowRight,
+  ArrowUpRight,
   ChartLineUp,
   ChatsCircle,
   GoogleLogo,
@@ -38,10 +40,36 @@ const DORES = [
   },
 ];
 
-const PROJETOS = [
-  { nome: "Volta", tipo: "Site · bike elétrica", destaque: true, href: "https://volta-liart.vercel.app/", status: "Ver no ar ↗" },
-  { nome: "Traço Arquitetura", tipo: "Projeto-conceito · arquitetura", destaque: false, href: undefined, status: "Em produção" },
-  { nome: "Clínica Âmbar", tipo: "Projeto-conceito · odontologia", destaque: false, href: undefined, status: "Em produção" },
+// Cases: vídeo gravado navegando no site (webm + mp4) ou prévia montada em código
+const PROJETOS: {
+  nome: string;
+  tipo: string;
+  destaque: boolean;
+  href?: string;
+  status: string;
+  video?: { src: string; poster: string; label: string };
+}[] = [
+  {
+    nome: "Volta",
+    tipo: "Site · bike elétrica",
+    destaque: true,
+    href: "https://volta-liart.vercel.app/",
+    status: "Ver no ar",
+    video: { src: "/cases/volta", poster: "/cases/volta-poster.jpg", label: "Navegação pelo site da Volta, e-bike urbana" },
+  },
+  {
+    nome: "COTA Arquitetura",
+    tipo: "Projeto-conceito · arquitetura",
+    destaque: false,
+    href: "https://cota-arquitetura.vercel.app/",
+    status: "Ver no ar",
+    video: {
+      src: "/cases/cota",
+      poster: "/cases/cota-poster.jpg",
+      label: "Navegação pelo site da COTA Arquitetura: projetos, serviços, equipe e formulário de contato",
+    },
+  },
+  { nome: "Clínica Âmbar", tipo: "Projeto-conceito · odontologia", destaque: false, status: "Em produção" },
 ];
 
 // Feito pra vender: bento com 1 destaque (WhatsApp), 4 blocos e 1 faixa larga
@@ -59,9 +87,9 @@ const PLANOS = [
     tag: "Landing page",
     nome: "Vitrine",
     de: "R$ 1.200",
-    por: "R$ 390",
-    valor: 390,
-    off: "−67%",
+    por: "R$ 539,90",
+    valor: 539.9,
+    off: "−55%",
     prazo: "No ar em 7 dias",
     itens: ["1 página, até 6 seções", "Botão de WhatsApp", "Versão celular + SEO básico", "2 rodadas de ajuste"],
     cta: "Quero a Vitrine",
@@ -72,9 +100,9 @@ const PLANOS = [
     tag: "Site institucional",
     nome: "Vitrine+",
     de: "R$ 2.200",
-    por: "R$ 490",
-    valor: 490,
-    off: "−77%",
+    por: "R$ 719,90",
+    valor: 719.9,
+    off: "−67%",
     prazo: "No ar em 14 dias",
     itens: ["Até 4 páginas", "Início, serviços, sobre e contato", "Tudo o que tem na Vitrine"],
     cta: "Quero a Vitrine+",
@@ -182,6 +210,17 @@ const JSON_LD = {
   ],
 };
 
+// "R$ 539,90": centavos menores, alinhados ao topo
+function PriceValue({ value }: { value: string }) {
+  const [inteiro, centavos] = value.split(",");
+  return (
+    <strong>
+      {inteiro}
+      {centavos && <span className="price-cents">,{centavos}</span>}
+    </strong>
+  );
+}
+
 function WA({ msg, className, children }: { msg: string; className: string; children: React.ReactNode }) {
   return (
     <a className={className} href={whatsappLink(msg)} target="_blank" rel="noopener">
@@ -248,7 +287,7 @@ export default function Home() {
                 </p>
                 <div className="hero-ctas">
                   <WA msg={MSG.geral} className="btn btn--primary">
-                    Quero meu site <span className="arr" aria-hidden="true">→</span>
+                    Quero meu site <ArrowRight className="arr" size={20} weight="bold" aria-hidden="true" />
                   </WA>
                   <WA msg={MSG.raiox} className="btn btn--glass">
                     Pedir raio-x grátis
@@ -294,12 +333,8 @@ export default function Home() {
             <div className="cases" role="list">
               {PROJETOS.map((p) => (
                 <article key={p.nome} role="listitem" className={`case${p.destaque ? " case--big" : ""}`} data-reveal>
-                  <div className={`case-media${p.destaque ? " case-media--dark" : ""}`}>
-                    {p.destaque ? (
-                      <CaseVideo src="/cases/volta" poster="/cases/volta-poster.jpg" label="Navegação pelo site da Volta, e-bike urbana" />
-                    ) : (
-                      <ConceptPreview variant={p.nome === "Traço Arquitetura" ? "traco" : "ambar"} />
-                    )}
+                  <div className={`case-media${p.video ? " case-media--dark" : ""}`}>
+                    {p.video ? <CaseVideo {...p.video} /> : <ConceptPreview />}
                   </div>
                   <div className="case-meta">
                     <div>
@@ -309,6 +344,7 @@ export default function Home() {
                     {p.href ? (
                       <a className="case-link" href={p.href} target="_blank" rel="noopener">
                         {p.status}
+                        <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
                         <span className="sr-only"> (site da {p.nome}, abre em nova aba)</span>
                       </a>
                     ) : (
@@ -330,9 +366,9 @@ export default function Home() {
             <h2 id="ad-title" className="h-display h-display--md">
               Do link na bio <span className="soft">para um site de verdade.</span>
             </h2>
-            <p className="lead lead--mist">Mesmo negócio, mesmas informações. Arraste e veja a diferença.</p>
+            <p className="lead lead--mist">Mesmo negócio, mesmas informações. Veja a diferença.</p>
             <BeforeAfter />
-            <p className="pixel caption">Clínica Âmbar é um projeto-conceito</p>
+            <p className="pixel caption">COTA Arquitetura é um projeto-conceito</p>
           </div>
         </section>
 
@@ -397,10 +433,9 @@ export default function Home() {
                         </div>
                       )}
                       <div className="price-por">
-                        {p.de && <span>por</span>}
-                        <strong>{p.por}</strong>
+                        {p.de && <span>a partir de</span>}
+                        <PriceValue value={p.por} />
                       </div>
-                      {p.de && <p className="price-note">Preço total do site, nas 3 primeiras vagas.</p>}
                     </div>
                     <span className="pixel plan-prazo">{p.prazo}</span>
                     <ul>
@@ -411,11 +446,7 @@ export default function Home() {
                   </div>
                   <WA msg={p.msg} className={`btn ${p.destaque ? "btn--primary" : "btn--glass"} btn--block`}>
                     {p.cta}
-                    {p.destaque && (
-                      <span className="arr" aria-hidden="true">
-                        →
-                      </span>
-                    )}
+                    {p.destaque && <ArrowRight className="arr" size={20} weight="bold" aria-hidden="true" />}
                   </WA>
                 </article>
               ))}
@@ -491,7 +522,7 @@ export default function Home() {
             </h2>
             <p className="lead lead--mist">Me conta do seu negócio pelo WhatsApp e eu te mostro o caminho.</p>
             <WA msg={MSG.geral} className="btn btn--primary btn--lg">
-              Entrar em contato <span className="arr" aria-hidden="true">→</span>
+              Entrar em contato <ArrowRight className="arr" size={20} weight="bold" aria-hidden="true" />
             </WA>
           </div>
         </section>

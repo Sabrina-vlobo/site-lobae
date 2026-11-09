@@ -412,82 +412,7 @@ ol {
   gap: 16px;
 }
 
-.browser {
-  flex: none;
-  width: clamp(380px, 36vw, 520px);
-  padding: 12px;
-  border-radius: var(--radius);
-}
-.browser-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 14px;
-}
-.browser-bar i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgb(241 242 246 / 0.5);
-}
-.browser-bar .pixel {
-  margin-left: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgb(11 14 42 / 0.3);
-  font-size: 11px;
-}
-.browser-page {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(8px, 1.3vh, 12px);
-  padding: clamp(18px, 3vh, 28px);
-  border-radius: 18px;
-  background: var(--branco-frio);
-  color: var(--tinta);
-}
-.browser-nav {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  font-size: 16px;
-}
-.browser-nav span {
-  font-size: 13px;
-  font-weight: 500;
-  color: rgb(11 14 42 / 0.6);
-}
-.browser-title {
-  max-width: 320px;
-  font-size: clamp(26px, 4vh, 36px);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-}
-.browser-text {
-  font-size: 16px;
-  color: rgb(11 14 42 / 0.7);
-}
-.browser-btn {
-  padding: 14px 22px;
-  border-radius: 999px;
-  background: var(--laranja-sinal);
-  font-size: 14px;
-  font-weight: 700;
-}
-
 /* Telas baixas (notebooks 1366x768, 1280x720): mockup mais enxuto */
-@media (min-width: 900px) and (max-height: 820px) {
-  .browser-nav,
-  .browser-text {
-    display: none;
-  }
-  .browser-bar {
-    padding-bottom: 10px;
-  }
-}
 
 @media (max-width: 899px) {
   .hero {
@@ -538,38 +463,8 @@ ol {
   .hero-ctas .btn {
     width: 100%;
   }
-  .browser {
-    width: 100%;
-    padding: 8px;
-    border-radius: 20px;
-  }
-  .browser-bar {
-    display: none;
-  }
-  .browser-page {
-    padding: 20px;
-    gap: 10px;
-    border-radius: 14px;
-  }
-  .browser-nav,
-  .browser-text {
-    display: none;
-  }
-  .browser-title {
-    max-width: none;
-    font-size: 26px;
-  }
-  .browser-btn {
-    padding: 10px 16px;
-    font-size: 13px;
-  }
 
   /* Celulares baixos (iPhone SE, Androids pequenos): só o essencial no hero */
-  @media (max-height: 800px) {
-    .browser {
-      display: none;
-    }
-  }
 
   /* Abertura no celular: o conteúdo entra depois que os pixels formam o L° */
   @media (prefers-reduced-motion: no-preference) {
@@ -800,54 +695,6 @@ ol {
   font-weight: 500;
   color: rgb(11 14 42 / 0.75);
 }
-.ambarsite {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-  padding: 0 72px;
-}
-.ambarsite-nav {
-  position: absolute;
-  top: 90px;
-  left: 72px;
-  right: 72px;
-  display: flex;
-  justify-content: space-between;
-}
-.ambarsite-links {
-  font-size: 13px;
-  font-weight: 500;
-  color: rgb(241 242 246 / 0.6);
-}
-.ambarsite-kicker {
-  color: var(--laranja-sinal);
-}
-.ambarsite-title {
-  font-size: 56px;
-  font-weight: 800;
-  line-height: 0.96;
-  letter-spacing: -0.03em;
-}
-.ambarsite-text {
-  max-width: 420px;
-  font-size: 17px;
-  color: rgb(241 242 246 / 0.7);
-}
-.ambarsite-btn {
-  align-self: flex-start;
-  padding: 16px 26px;
-  border-radius: 999px;
-  background: var(--laranja-sinal);
-  color: var(--tinta);
-  font-size: 15px;
-  font-weight: 700;
-}
 .ba-line {
   position: absolute;
   top: 0;
@@ -932,27 +779,6 @@ ol {
     padding: 9px 12px;
     font-size: 12px;
     border-radius: 9px;
-  }
-  .ambarsite {
-    padding: 0 16px;
-    gap: 12px;
-  }
-  .ambarsite-nav {
-    position: static;
-  }
-  .ambarsite-links,
-  .ambarsite-kicker {
-    display: none;
-  }
-  .ambarsite-title {
-    font-size: 24px;
-  }
-  .ambarsite-text {
-    font-size: 12px;
-  }
-  .ambarsite-btn {
-    padding: 9px 12px;
-    font-size: 12px;
   }
   .ba-handle {
     top: 82%;
@@ -1939,35 +1765,10 @@ ol {
   padding: clamp(8px, 2.2cqh, 14px);
   font-size: clamp(12px, 2.6cqh, 16px);
 }
-.section--fill .ambarsite {
-  gap: clamp(8px, 3cqh, 20px);
-  padding: 0 clamp(16px, 5cqw, 72px);
-}
-.section--fill .ambarsite-nav {
-  top: clamp(56px, 13cqh, 90px);
-  left: clamp(16px, 5cqw, 72px);
-  right: clamp(16px, 5cqw, 72px);
-}
-.section--fill .ambarsite-title {
-  font-size: clamp(22px, min(9.5cqh, 4.6cqw), 56px);
-}
-.section--fill .ambarsite-text {
-  font-size: clamp(12px, 2.8cqh, 17px);
-}
-.section--fill .ambarsite-btn {
-  padding: clamp(9px, 2.6cqh, 16px) clamp(12px, 2cqw, 26px);
-  font-size: clamp(12px, 2.4cqh, 15px);
-}
 /* slider baixo: some o que é secundário */
 @container (max-height: 420px) {
-  .ambarsite-kicker,
   .linkpage-bio,
   .linkpage-link:last-child {
-    display: none;
-  }
-}
-@container (max-height: 330px) {
-  .ambarsite-nav {
     display: none;
   }
 }
@@ -1986,12 +1787,6 @@ ol {
   .section--fill .linkpage {
     width: auto;
     max-width: 86%;
-  }
-  .section--fill .ambarsite-title {
-    font-size: clamp(20px, 7.4cqw, 26px);
-  }
-  .section--fill .ambarsite-nav {
-    position: static;
   }
   .vagas p,
   .price-note {
@@ -2572,7 +2367,6 @@ main > section:not(.section--tight) {
    (heros no Figma; fotos do Unsplash)
    ========================================================= */
 :root {
-  --traco-ink: #0b1b33;
   --ambar-ambar: #c8742b;
   --ambar-ink: #231915;
   --ambar-ceu: #d6e7ff;
@@ -2591,63 +2385,6 @@ main > section:not(.section--tight) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* Traço Arquitetura: foto cheia, véu escuro, nav em caixas brancas */
-.cp--traco {
-  color: #fff;
-  font-family: "Hanken Grotesk", var(--font);
-}
-.cp--traco picture {
-  position: absolute;
-  inset: 0;
-}
-.cp--traco img {
-  object-position: 70% 40%;
-}
-.cp--traco::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(35deg, rgb(5 15 40 / 0.75), rgb(5 15 40 / 0.25) 55%, rgb(5 15 40 / 0) 85%);
-}
-.cp-top {
-  position: absolute;
-  z-index: 1;
-  top: 5cqw;
-  left: 5cqw;
-  display: flex;
-  align-items: center;
-  gap: 4cqw;
-}
-.cp-mark {
-  font-size: clamp(18px, 7cqw, 36px);
-  font-weight: 500;
-  line-height: 1;
-}
-.cp-nav {
-  display: flex;
-  gap: 0.6cqw;
-}
-.cp-nav i {
-  padding: 1.2cqw 2.4cqw;
-  border-radius: 2px;
-  background: #fff;
-  color: var(--traco-ink);
-  font: normal clamp(7px, 2.1cqw, 12px) / 1 "IBM Plex Mono", monospace;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.cp--traco .cp-title {
-  position: absolute;
-  z-index: 1;
-  left: 5cqw;
-  right: 14cqw;
-  bottom: 5cqw;
-  font-size: clamp(18px, 7.6cqw, 42px);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
 }
 
 /* Clínica Âmbar: azul-claro, nav em pílula, título central, foto em card */
@@ -2707,57 +2444,6 @@ main > section:not(.section--tight) {
   border-radius: 3cqw 3cqw 0 0;
 }
 
-/* ---------- Antes e depois: site da Clínica Âmbar ---------- */
-.ba-after {
-  background: linear-gradient(180deg, #fafcff, var(--ambar-ceu));
-  color: var(--ambar-ink);
-}
-.ba-after .ba-tag-right {
-  border-color: rgb(35 25 21 / 0.4);
-  color: var(--ambar-ink);
-}
-.ambarsite {
-  isolation: isolate;
-  overflow: hidden;
-  font-family: "Bricolage Grotesque", var(--font);
-}
-.ambarsite-brand {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 4px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.ambarsite-brand i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ambar-ambar);
-}
-.ambarsite-links {
-  color: rgb(35 25 21 / 0.6);
-}
-.ambarsite-kicker {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ambar-ambar);
-}
-.ambarsite-title {
-  font-weight: 400;
-  letter-spacing: -0.035em;
-}
-.ambarsite-title span {
-  color: var(--ambar-ambar);
-}
-.ambarsite-text {
-  color: rgb(35 25 21 / 0.65);
-}
-.ambarsite-btn {
-  background: var(--ambar-ambar);
-  color: #fff;
-  font-weight: 600;
-}
 
 /* =========================================================
    Acessibilidade
@@ -3283,25 +2969,12 @@ main > section:not(.section--tight) {
   }
 }
 
-/* ---------- Antes e depois no celular: texto compacto ---------- */
-@media (max-width: 899px) {
-  .ambarsite-text,
-  .ambarsite-links {
-    display: none;
-  }
-  .ambarsite-title {
-    font-size: clamp(22px, 7.4cqw, 28px);
-  }
-}
 /* ajustes finos v7 */
 .faq {
   align-items: start;
 }
 .hw-dots button {
   width: 44px;
-}
-.hero-work {
-  width: clamp(400px, 40vw, 600px);
 }
 @media (max-width: 899px) {
   .hero-work {
@@ -3475,4 +3148,239 @@ html {
 }
 ::-webkit-scrollbar-button {
   display: none;
+}
+
+/* =========================================================
+   v9 case COTA, hero estável e acabamento
+   ========================================================= */
+
+/* ---------- Hero: cabe em qualquer altura de tela ---------- */
+/* "safe center": se faltar altura, o conteúdo desce em vez de subir por baixo do menu */
+.hero-content {
+  justify-content: safe center;
+}
+.hero .tag {
+  border-color: rgb(241 242 246 / 0.3);
+  color: var(--branco-frio);
+}
+.hero .tag::before {
+  background: var(--laranja-sinal);
+}
+@media (min-width: 900px) {
+  /* A pilha de trabalhos é limitada pela altura da tela (notebooks, zoom de 125%) */
+  .hero-work {
+    width: clamp(300px, min(38vw, calc(92svh - 290px)), 580px);
+  }
+  .hero-bottom {
+    align-items: flex-end;
+  }
+  .hero-copy {
+    padding-bottom: 58px;
+  }
+}
+
+/* Cards de trás escurecem com um véu, sem ficar transparentes:
+   o card que vem para a frente nunca deixa ver o de trás através dele */
+.hw-card[data-pos] {
+  opacity: 1;
+}
+.hw-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: var(--tinta);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s var(--ease);
+}
+.hw-card[data-pos="1"]::after {
+  opacity: 0.45;
+}
+.hw-card[data-pos="2"]::after {
+  opacity: 0.7;
+}
+.hw-caption p {
+  min-width: 0;
+  white-space: nowrap;
+}
+.hw-caption p span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 899px) {
+  /* Pilha mais baixa no celular: o card não passa da borda da tela */
+  .hw-stack {
+    aspect-ratio: 16 / 9;
+    margin-top: 5%;
+  }
+  .hero-work {
+    gap: 2px;
+  }
+}
+
+/* ---------- Trabalhos ---------- */
+.case-link {
+  gap: 6px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color 0.2s var(--ease);
+}
+.case-link svg {
+  transition: transform 0.3s var(--ease);
+}
+.case-link:hover {
+  color: var(--cobalto);
+}
+@media (hover: hover) {
+  .case-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+.video-toggle {
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.video-toggle:hover {
+  background: rgb(11 14 42 / 0.85);
+}
+.video-toggle:active {
+  transform: scale(0.94);
+}
+
+/* ---------- Antes e depois: página de links x site da COTA ---------- */
+.ba {
+  --split: 38%;
+}
+.ba-before {
+  padding-right: calc(100% - var(--split));
+  background: #ececef;
+}
+.ba-after {
+  background: #0e1626;
+  color: var(--branco-frio);
+}
+.ba-shot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  right: 0;
+  box-shadow: -40px 0 80px -20px rgb(0 0 0 / 0.5);
+}
+.ba-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+.ba-after .ba-tag-right {
+  border-color: rgb(241 242 246 / 0.45);
+  color: var(--branco-frio);
+  background: rgb(11 14 42 / 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ba-handle {
+  display: flex;
+  gap: 0;
+}
+.linkpage-avatar {
+  display: grid;
+  place-items: center;
+  background: #1b2a44;
+  color: #f1f2f6;
+  font-weight: 500;
+  font-size: clamp(16px, 5cqh, 30px);
+  letter-spacing: 0.06em;
+}
+.section--fill .linkpage {
+  width: min(320px, 30cqw);
+  max-width: 84%;
+}
+.linkpage strong {
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.linkpage-bio {
+  text-align: center;
+}
+@media (max-width: 899px) {
+  .ba {
+    --split: 42%;
+  }
+  .section--fill .linkpage {
+    width: auto;
+    max-width: 88%;
+  }
+  .linkpage strong {
+    font-size: 11px;
+  }
+  .linkpage-link {
+    padding: 8px 6px;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .ba-shot img {
+    object-position: left top;
+  }
+}
+
+/* ---------- Detalhes ---------- */
+.price-por strong,
+.price-de {
+  font-variant-numeric: tabular-nums;
+}
+.btn .arr {
+  flex: none;
+}
+/* Mouse: pontinhos mais juntos, a legenda cabe inteira (toque mantém 44px) */
+@media (hover: hover) and (pointer: fine) {
+  .hw-dots button {
+    width: 28px;
+  }
+}
+.hw-caption {
+  margin-right: 0;
+}
+
+/* ---------- Antes e depois: divisor fixo (sem arrastar) ---------- */
+.ba {
+  --pos: var(--split);
+  margin: 0;
+  user-select: auto;
+  touch-action: auto;
+}
+.ba-line {
+  width: 2px;
+  margin-left: -1px;
+  background: rgb(241 242 246 / 0.9);
+  box-shadow: 0 0 0 1px rgb(11 14 42 / 0.08);
+}
+
+/* ---------- Preços com centavos ---------- */
+.price-por strong {
+  white-space: nowrap;
+}
+.price-cents {
+  display: inline-block;
+  margin-left: 0.04em;
+  font-size: 0.46em;
+  letter-spacing: -0.01em;
+  vertical-align: top;
+  transform: translateY(0.16em);
+}
+/* "a partir de" numa linha só, em cima do valor */
+.price-por {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.price-por > span {
+  font-size: 15px;
+  white-space: nowrap;
 }
