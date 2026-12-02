@@ -6,7 +6,8 @@ import { Pause, Play } from "@phosphor-icons/react";
 // Vídeo do case: só toca quando está na tela (economiza bateria e dados).
 // Com "reduzir movimento", fica parado no primeiro quadro (poster).
 // O botão de pausa atende quem precisa parar o movimento (WCAG 2.2.2).
-export function CaseVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+// "position" troca o enquadramento quando o card corta o vídeo (padrão: canto superior esquerdo).
+export function CaseVideo({ src, poster, label, position }: { src: string; poster: string; label: string; position?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -45,6 +46,7 @@ export function CaseVideo({ src, poster, label }: { src: string; poster: string;
         preload="metadata"
         poster={poster}
         aria-label={label}
+        style={position ? { objectPosition: position } : undefined}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >

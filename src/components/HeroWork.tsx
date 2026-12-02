@@ -8,9 +8,9 @@ import { ConceptPreview } from "@/components/ConceptPreview";
 // Com "reduzir movimento", fica parado no primeiro trabalho.
 type Work = { id: string; nome: string; tipo: string; video?: string; poster?: string };
 const WORKS: Work[] = [
+  { id: "glauber", nome: "Teacher Glauber", tipo: "Site no ar", video: "/cases/glauber", poster: "/cases/glauber-poster.jpg" },
   { id: "cota", nome: "COTA Arquitetura", tipo: "Projeto-conceito", video: "/cases/cota", poster: "/cases/cota-poster.jpg" },
   { id: "volta", nome: "Volta", tipo: "Site no ar", video: "/cases/volta", poster: "/cases/volta-poster.jpg" },
-  { id: "ambar", nome: "Clínica Âmbar", tipo: "Projeto-conceito" },
 ];
 
 export function HeroWork() {

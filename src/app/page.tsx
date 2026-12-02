@@ -47,12 +47,26 @@ const PROJETOS: {
   destaque: boolean;
   href?: string;
   status: string;
-  video?: { src: string; poster: string; label: string };
+  video?: { src: string; poster: string; label: string; position?: string };
 }[] = [
+  {
+    nome: "Teacher Glauber",
+    tipo: "Site · professor de idiomas",
+    destaque: true,
+    href: "https://teacherglauber.com.br/",
+    status: "Ver no ar",
+    video: {
+      src: "/cases/glauber",
+      poster: "/cases/glauber-poster.jpg",
+      label: "Navegação pelo site do Teacher Glauber: aulas de inglês, espanhol e português, teste de nível, sobre, avaliações e dúvidas",
+      // site com margens largas: puxar o quadro um pouco pro meio mostra o título inteiro
+      position: "40% top",
+    },
+  },
   {
     nome: "Volta",
     tipo: "Site · bike elétrica",
-    destaque: true,
+    destaque: false,
     href: "https://volta-liart.vercel.app/",
     status: "Ver no ar",
     video: { src: "/cases/volta", poster: "/cases/volta-poster.jpg", label: "Navegação pelo site da Volta, e-bike urbana" },
@@ -69,7 +83,6 @@ const PROJETOS: {
       label: "Navegação pelo site da COTA Arquitetura: projetos, serviços, equipe e formulário de contato",
     },
   },
-  { nome: "Clínica Âmbar", tipo: "Projeto-conceito · odontologia", destaque: false, status: "Em produção" },
 ];
 
 // Feito pra vender: bento com 1 destaque (WhatsApp), 4 blocos e 1 faixa larga
@@ -345,7 +358,7 @@ export default function Home() {
                       <a className="case-link" href={p.href} target="_blank" rel="noopener">
                         {p.status}
                         <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
-                        <span className="sr-only"> (site da {p.nome}, abre em nova aba)</span>
+                        <span className="sr-only"> ({p.nome}, abre em nova aba)</span>
                       </a>
                     ) : (
                       <span className="case-soon">{p.status}</span>
